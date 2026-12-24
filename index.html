@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mamatha Byreddy — AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-base:#0A0E12;
+    --bg-surface:#121821;
+    --bg-surface-2:#161E28;
+    --line: rgba(237,241,245,0.08);
+    --text-primary:#EDF1F5;
+    --text-secondary:#8291A0;
+    --amber:#F2B84B;
+    --cyan:#4FD1C5;
+    --amber-dim: rgba(242,184,75,0.12);
+    --cyan-dim: rgba(79,209,197,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-base);
+    color:var(--text-primary);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif; letter-spacing:-0.02em;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  /* background texture */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black, transparent 70%);
+    pointer-events:none;
+    z-index:0;
+    opacity:0.5;
+  }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,14,18,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:72px;}
+  .logo{
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:1.1rem;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo .dot{width:8px; height:8px; border-radius:50%; background:var(--cyan); box-shadow:0 0 12px var(--cyan);}
+  .nav-links{display:flex; gap:36px; font-size:0.92rem; color:var(--text-secondary);}
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--text-primary);}
+  .status-pill{
+    display:flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono', monospace; font-size:0.72rem; letter-spacing:0.06em;
+    color:var(--cyan); border:1px solid rgba(79,209,197,0.3); background:var(--cyan-dim);
+    padding:7px 14px; border-radius:100px; text-transform:uppercase;
+  }
+  .status-pill .pulse{width:6px; height:6px; border-radius:50%; background:var(--cyan); animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.3;}}
+  @media (max-width:860px){ .nav-links{display:none;} }
+
+  /* HERO */
+  header.hero{padding:90px 0 60px; position:relative; z-index:1;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:center;}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace; font-size:0.8rem; color:var(--amber);
+    letter-spacing:0.12em; text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:"//"; opacity:0.6;}
+  h1.headline{font-size:3.4rem; font-weight:700; line-height:1.08; margin-bottom:24px;}
+  h1.headline .grad{
+    background:linear-gradient(90deg, var(--cyan), var(--amber));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  @media (max-width:600px){ h1.headline{font-size:2.3rem;} }
+  .hero-sub{color:var(--text-secondary); font-size:1.08rem; max-width:520px; margin-bottom:36px;}
+  .btn-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:'JetBrains Mono', monospace; font-size:0.82rem; letter-spacing:0.04em;
+    padding:13px 22px; border-radius:8px; border:1px solid var(--line);
+    display:inline-flex; align-items:center; gap:8px; transition:all .2s;
+  }
+  .btn-primary{background:var(--text-primary); color:var(--bg-base); border-color:var(--text-primary); font-weight:600;}
+  .btn-primary:hover{background:var(--cyan); border-color:var(--cyan);}
+  .btn-ghost:hover{border-color:var(--text-secondary); background:var(--bg-surface);}
+
+  /* Query card - signature element */
+  .query-card{
+    background:var(--bg-surface); border:1px solid var(--line); border-radius:14px;
+    padding:22px; position:relative; box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);
+  }
+  .query-card .titlebar{display:flex; align-items:center; gap:8px; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--line);}
+  .titlebar .tdot{width:9px; height:9px; border-radius:50%; opacity:0.5;}
+  .titlebar span.label{margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-secondary);}
+  .qline{font-family:'JetBrains Mono', monospace; font-size:0.85rem; margin-bottom:14px;}
+  .qline .prompt-sym{color:var(--amber); margin-right:8px;}
+  .qline .query-text{color:var(--text-primary);}
+  .answer{
+    font-size:0.88rem; color:var(--text-secondary); font-family:'JetBrains Mono', monospace;
+    border-left:2px solid var(--cyan); padding-left:14px; min-height:70px;
+  }
+  .answer .cursor{display:inline-block; width:7px; height:14px; background:var(--cyan); vertical-align:middle; animation:blink 1s infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  .detect-tag{
+    position:absolute; font-family:'JetBrains Mono', monospace; font-size:0.68rem;
+    padding:4px 9px; border-radius:5px; border:1px solid; letter-spacing:0.03em;
+    opacity:0; transform:translateY(6px); transition:opacity .5s, transform .5s;
+  }
+  .detect-tag.show{opacity:1; transform:translateY(0);}
+  .tag-amber{color:var(--amber); border-color:rgba(242,184,75,0.4); background:var(--amber-dim);}
+  .tag-cyan{color:var(--cyan); border-color:rgba(79,209,197,0.4); background:var(--cyan-dim);}
+  .t1{top:-14px; right:24px;}
+  .t2{bottom:-14px; left:30px;}
+  .t3{top:40%; right:-14px;}
+
+  .stackbar{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:16px 0; overflow:hidden; white-space:nowrap; position:relative; z-index:1;
+  }
+  .stackbar .track{display:inline-flex; gap:40px; animation:scroll 30s linear infinite; font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:var(--text-secondary); letter-spacing:0.04em;}
+  .stackbar .track span b{color:var(--text-primary); font-weight:500;}
+  @keyframes scroll{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+  section{padding:100px 0; position:relative; z-index:1;}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:48px; flex-wrap:wrap; gap:12px;}
+  .section-num{font-family:'JetBrains Mono', monospace; color:var(--text-secondary); font-size:0.85rem;}
+  h2.section-title{font-size:2rem; font-weight:700;}
+
+  /* Research callout */
+  .paper-card{
+    background:linear-gradient(135deg, var(--amber-dim), transparent 60%), var(--bg-surface);
+    border:1px solid rgba(242,184,75,0.25); border-radius:16px; padding:36px;
+    display:grid; grid-template-columns:auto 1fr; gap:28px; align-items:start; margin-bottom:60px;
+  }
+  @media (max-width:700px){ .paper-card{grid-template-columns:1fr;} }
+  .paper-badge{
+    font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:var(--amber);
+    border:1px solid rgba(242,184,75,0.35); padding:6px 12px; border-radius:100px;
+    white-space:nowrap; text-transform:uppercase; letter-spacing:0.06em; height:fit-content;
+  }
+  .paper-card h3{font-size:1.35rem; margin-bottom:10px; line-height:1.3;}
+  .paper-meta{font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:var(--text-secondary); margin-bottom:14px;}
+  .paper-desc{color:var(--text-secondary); font-size:0.95rem; max-width:640px;}
+
+  .proj-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  @media (max-width:800px){ .proj-grid{grid-template-columns:1fr;} }
+  .proj-card{
+    background:var(--bg-surface); border:1px solid var(--line); border-radius:14px; padding:30px;
+    transition:transform .25s, border-color .25s;
+  }
+  .proj-card:hover{transform:translateY(-4px); border-color:rgba(79,209,197,0.35);}
+  .proj-icon{
+    width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono', monospace; font-weight:600; font-size:0.8rem; margin-bottom:18px;
+  }
+  .icon-cyan{background:var(--cyan-dim); color:var(--cyan); border:1px solid rgba(79,209,197,0.3);}
+  .icon-amber{background:var(--amber-dim); color:var(--amber); border:1px solid rgba(242,184,75,0.3);}
+  .proj-card h3{font-size:1.15rem; margin-bottom:10px;}
+  .proj-card p{color:var(--text-secondary); font-size:0.9rem; margin-bottom:18px;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;}
+  .tag-row span{font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:var(--text-secondary); border:1px solid var(--line); padding:4px 10px; border-radius:6px;}
+  .proj-link{font-family:'JetBrains Mono', monospace; font-size:0.82rem; color:var(--text-primary); display:inline-flex; align-items:center; gap:6px; border-bottom:1px solid transparent; transition:border-color .2s;}
+  .proj-link:hover{border-color:var(--cyan); color:var(--cyan);}
+
+  /* skills */
+  .skill-groups{display:grid; grid-template-columns:repeat(3, 1fr); gap:24px;}
+  @media (max-width:800px){ .skill-groups{grid-template-columns:1fr;} }
+  .skill-group{border:1px solid var(--line); border-radius:12px; padding:26px; background:var(--bg-surface);}
+  .skill-group .sg-label{font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:var(--amber); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:16px;}
+  .skill-group ul{list-style:none;}
+  .skill-group li{font-size:0.95rem; padding:8px 0; border-bottom:1px solid var(--line); color:var(--text-primary);}
+  .skill-group li:last-child{border-bottom:none;}
+
+  /* contact */
+  footer{padding:90px 0 60px; text-align:center; position:relative; z-index:1;}
+  footer h2{font-size:2.3rem; margin-bottom:16px;}
+  footer p{color:var(--text-secondary); max-width:480px; margin:0 auto 40px;}
+  .contact-row{display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-bottom:60px;}
+  .foot-note{font-family:'JetBrains Mono', monospace; font-size:0.75rem; color:var(--text-secondary); opacity:0.6;}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+    .reveal{opacity:1; transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span>MAMATHA BYREDDY</div>
+    <div class="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="status-pill"><span class="pulse"></span>Open to Remote · Hybrid · Onsite</div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">AI Engineer</div>
+      <h1 class="headline">I turn <span class="grad">vision &amp; language models</span> into systems that ship.</h1>
+      <p class="hero-sub">From YOLOv8-based detection pipelines to retrieval-augmented chat systems — I build applied AI that goes from research to a working product, backend to frontend.</p>
+      <div class="btn-row">
+        <a href="#projects" class="btn btn-primary">View Projects ↓</a>
+        <a href="https://github.com/mamathabyreddy99" target="_blank" class="btn btn-ghost mono">GitHub →</a>
+        <a href="#" class="btn btn-ghost mono" id="linkedin-link">LinkedIn →</a>
+      </div>
+    </div>
+
+    <div class="query-card reveal" id="query-card">
+      <span class="detect-tag tag-amber t1" id="tag1">AI ENGINEER · 0.97</span>
+      <span class="detect-tag tag-cyan t2" id="tag2">RAG · LANGCHAIN</span>
+      <span class="detect-tag tag-amber t3" id="tag3">YOLOv8</span>
+      <div class="titlebar">
+        <div class="tdot" style="background:#ff5f57;"></div>
+        <div class="tdot" style="background:#febc2e;"></div>
+        <div class="tdot" style="background:#28c840;"></div>
+        <span class="label">portfolio-rag-backend · chat</span>
+      </div>
+      <div class="qline"><span class="prompt-sym">&gt;</span><span class="query-text" id="typed-query"></span></div>
+      <div class="answer" id="typed-answer"><span class="cursor"></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="stackbar">
+  <div class="track">
+    <span><b>PYTHON</b> · LANGCHAIN · RAG · YOLOv8 · COMPUTER VISION · MULTIMODAL LLMS · <b>PYTHON</b> · LANGCHAIN · RAG · YOLOv8 · COMPUTER VISION · MULTIMODAL LLMS</span>
+    <span><b>PYTHON</b> · LANGCHAIN · RAG · YOLOv8 · COMPUTER VISION · MULTIMODAL LLMS · <b>PYTHON</b> · LANGCHAIN · RAG · YOLOv8 · COMPUTER VISION · MULTIMODAL LLMS</span>
+  </div>
+</div>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2 class="section-title">Published Research</h2>
+      <span class="section-num">01 / RESEARCH</span>
+    </div>
+    <div class="paper-card reveal">
+      <span class="paper-badge">Accepted · Infrastructures (MDPI)</span>
+      <div>
+        <h3>Toward Sustainable Urban Mobility: A Framework for Automated Driver Performance Assessment Using YOLOv8 and Multimodal Large Language Models</h3>
+        <div class="paper-meta">Co-authored · Peer-reviewed journal article</div>
+        <p class="paper-desc">A framework combining YOLOv8 object detection with multimodal LLMs to automatically detect unsafe driving behaviors from video, aimed at improving road safety and traffic management.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2 class="section-title">Projects</h2>
+      <span class="section-num">02 / BUILDS</span>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card reveal">
+        <div class="proj-icon icon-amber">CV</div>
+        <h3>Driver Performance Assessment</h3>
+        <p>A computer vision framework that detects unsafe driving behaviors from video using YOLOv8 for object detection paired with multimodal LLMs for behavior reasoning — the basis of the published paper above.</p>
+        <div class="tag-row"><span>YOLOv8</span><span>Python</span><span>MLLMs</span></div>
+        <a class="proj-link" href="https://github.com/mamathabyreddy99/Driver-Performance-Assessment" target="_blank">View on GitHub →</a>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-icon icon-cyan">RAG</div>
+        <h3>Portfolio RAG Chatbot</h3>
+        <p>A full-stack conversational AI system — chat with an AI assistant that retrieves and answers questions grounded in my background, built with a RAG backend and a dedicated frontend.</p>
+        <div class="tag-row"><span>LangChain</span><span>Python</span><span>RAG</span></div>
+        <a class="proj-link" href="https://github.com/mamathabyreddy99/portfolio-rag-backend" target="_blank">Backend repo →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2 class="section-title">Skills</h2>
+      <span class="section-num">03 / STACK</span>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-group reveal">
+        <div class="sg-label">Languages</div>
+        <ul><li>Python</li></ul>
+      </div>
+      <div class="skill-group reveal">
+        <div class="sg-label">AI / ML</div>
+        <ul>
+          <li>LangChain</li>
+          <li>Retrieval-Augmented Generation (RAG)</li>
+          <li>YOLOv8 / Computer Vision</li>
+          <li>Multimodal LLMs</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <div class="sg-label">Focus Areas</div>
+        <ul>
+          <li>Applied AI Engineering</li>
+          <li>Conversational AI systems</li>
+          <li>Vision-language pipelines</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2 class="reveal">Let's build something.</h2>
+    <p class="reveal">Actively looking for AI Engineer roles — open to remote, hybrid, or onsite, full-time or contract, available immediately.</p>
+    <div class="contact-row reveal">
+      <a href="https://github.com/mamathabyreddy99" target="_blank" class="btn btn-ghost mono">GitHub →</a>
+      <a href="#" id="linkedin-link-2" class="btn btn-ghost mono">LinkedIn →</a>
+      <a href="mailto:youremail@example.com" class="btn btn-primary mono">Email me →</a>
+    </div>
+    <div class="foot-note">// EDIT: replace the LinkedIn and email placeholders below in the code before publishing</div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // Typing animation for query card
+  const query = "who is mamatha?";
+  const answer = "AI Engineer with published research in computer vision (YOLOv8) and multimodal LLMs, plus a full-stack RAG chatbot built with LangChain.";
+  const qEl = document.getElementById('typed-query');
+  const aEl = document.getElementById('typed-answer');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function typeText(el, text, speed, cb){
+    if(reduceMotion){ el.textContent = text; if(cb) cb(); return; }
+    let i = 0;
+    const t = setInterval(()=>{
+      el.textContent = text.slice(0, i+1);
+      i++;
+      if(i >= text.length){ clearInterval(t); if(cb) cb(); }
+    }, speed);
+  }
+
+  function runSequence(){
+    qEl.textContent = '';
+    aEl.innerHTML = '<span class="cursor"></span>';
+    typeText(qEl, query, 55, ()=>{
+      setTimeout(()=>{
+        let i = 0;
+        aEl.innerHTML = '';
+        const t = setInterval(()=>{
+          aEl.textContent = answer.slice(0, i+1);
+          i++;
+          if(i >= answer.length){
+            clearInterval(t);
+            aEl.innerHTML = answer + '<span class="cursor"></span>';
+            document.querySelectorAll('.detect-tag').forEach((tag,idx)=>{
+              setTimeout(()=>tag.classList.add('show'), idx*180);
+            });
+          }
+        }, 18);
+      }, 400);
+    });
+  }
+
+  const cardObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ runSequence(); cardObserver.unobserve(e.target); }
+    });
+  }, {threshold:0.3});
+  cardObserver.observe(document.getElementById('query-card'));
+
+  // Placeholder LinkedIn links — replace href with your real profile URL
+  document.getElementById('linkedin-link').href = "https://www.linkedin.com/in/byreddy-mamatha-296a221a8/";
+  document.getElementById('linkedin-link-2').href = "https://www.linkedin.com/in/byreddy-mamatha-296a221a8/";
+</script>
+
+</body>
+</html>
